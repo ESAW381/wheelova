@@ -1,7 +1,7 @@
 {
 "": {
 "d": "2026-11-27",
-"h": "d8595bfa39e0"
+"h": "dc784ee97289"
 },
 "about": {
 "d": "2026-10-21",
@@ -60,8 +60,8 @@
 "h": "218d5fd8618e"
 },
 "faq": {
-"d": "2026-11-14",
-"h": "5953ab9a2544"
+"d": "2026-11-28",
+"h": "65984d5c6f6e"
 },
 "flag-quiz": {
 "d": "2026-11-10",
@@ -153,19 +153,19 @@
 },
 "list-randomizer": {
 "d": "2026-11-27",
-"h": "0da03ecf8bc5"
+"h": "e17a1d450ebd"
 },
 "lucky-wheel": {
 "d": "2026-11-27",
-"h": "a01a6518a595"
+"h": "fa2da90d8d49"
 },
 "mystery-wheel": {
 "d": "2026-11-27",
 "h": "08fcd6bd695f"
 },
 "name-picker-wheel": {
-"d": "2026-11-27",
-"h": "450c94b41baa"
+"d": "2026-11-28",
+"h": "27c250b12b7c"
 },
 "number-wheel": {
 "d": "2026-11-11",
@@ -177,7 +177,7 @@
 },
 "raffle-wheel": {
 "d": "2026-11-27",
-"h": "c537a26a5bf7"
+"h": "5bc88fa89bf5"
 },
 "random-country-generator": {
 "d": "2026-11-26",
@@ -185,7 +185,7 @@
 },
 "random-letter-generator": {
 "d": "2026-11-27",
-"h": "364f432d0f35"
+"h": "fd21b438b41f"
 },
 "random-mlb-team-generator": {
 "d": "2026-11-28",
@@ -193,7 +193,7 @@
 },
 "random-name-generator": {
 "d": "2026-11-10",
-"h": "328ecfe7c255"
+"h": "28b295b2ff64"
 },
 "random-nba-team-generator": {
 "d": "2026-11-28",
@@ -205,11 +205,11 @@
 },
 "random-number-generator": {
 "d": "2026-11-10",
-"h": "61393c64f3ee"
+"h": "1be8f1658d0c"
 },
 "random-pair-generator": {
 "d": "2026-11-27",
-"h": "96d7a01b16c3"
+"h": "d5971c59e0c5"
 },
 "random-state-generator": {
 "d": "2026-11-26",
@@ -217,11 +217,11 @@
 },
 "random-team-generator": {
 "d": "2026-11-10",
-"h": "3b091845f3e9"
+"h": "738e399bcaf2"
 },
 "random-word-wheel": {
 "d": "2026-11-10",
-"h": "5217472e676f"
+"h": "fa0cab802c74"
 },
 "spinner": {
 "d": "2026-11-11",
@@ -233,7 +233,7 @@
 },
 "truth-or-dare-wheel": {
 "d": "2026-11-10",
-"h": "c4b19bb6acd7"
+"h": "54a19d3bdf15"
 },
 "vi": {
 "d": "2026-11-27",
@@ -241,7 +241,7 @@
 },
 "wheels": {
 "d": "2026-11-27",
-"h": "a8e300c167a0"
+"h": "4b4f1aaf567b"
 },
 "yes-or-no-wheel": {
 "d": "2026-11-27",

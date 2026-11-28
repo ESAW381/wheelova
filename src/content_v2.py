@@ -1253,3 +1253,22 @@ _m["faq"].append({"q": "Can I spin only American League or National League teams
 _ins_after("random-mlb-team-generator", "Random MLB team for fantasy baseball and watch parties", {"h2": "Spin for a postseason pick", "body":
  "Since 2022, **12 teams** make the MLB postseason: six from each league, made up of the three division winners and three wild cards. The two division winners with the best records in each league skip the best-of-three Wild Card Series and go straight to the Division Series.\n\n"
  "For an October pool, wait until the field is set, delete the 18 teams that missed out, and spin the remaining 12 with **Remove winner** on so each friend gets a different contender. Before the season, spin all 30 for a pick-your-champion pool, and keep the list: whoever drew the eventual World Series winner takes the pot."})
+
+# ---- Weak-pages Phase 2 (Nov 28 2026): "wheel of names" placement on the name picker (title keeps Random Name Picker first)
+_np = UPGRADES["name-picker-wheel"]
+_np.update({"updated": "2026-11-28", "title": "Random Name Picker – Spin the Wheel of Names | Wheelova",
+ "subhead": "A free wheel of names: paste your list, spin, and pick a name at random. No ads, no sign-up."})
+_np["sections"].insert(0, {"h2": "A free wheel of names — no ads, no sign-up", "body":
+ "This random name picker is a wheel of names you can use straight away: paste or type the names, one per line, and press **SPIN**. There's no account to create, no ads over the wheel, and your list is saved only in your browser, never on our servers.\n\n"
+ "It picks names from **your** list. If you need brand-new names instead, for a story character or a game, use the [Random Name Generator](/random-name-generator). "
+ "Every spin is drawn with your browser's secure random generator, and we published [our 3,000,000-spin fairness study](/is-the-wheel-random) with the raw data, so you can check that no name is favoured."})
+for _s in _np["sections"]:
+    if _s["h2"] == "Presentation order in one minute":
+        _s["body"] += ("\n\nTeachers often keep one wheel of names per class: save each list under **My saved wheels**, load it at the start of the lesson, and the same wheel of names is ready for presentation order, reading turns or choosing who answers next.")
+        break
+else:
+    raise KeyError("Presentation order in one minute")
+_np["faq"] += [
+ {"q": "Is Wheelova the same as Wheel of Names?", "a": "No. Wheelova is an independent site and isn't affiliated with wheelofnames.com. It does the same job: you spin a wheel of names to pick someone fairly. The tool has no ads and no sign-up, and its randomness is tested in a public study with raw data you can download."},
+ {"q": "Is a wheel of names rigged?", "a": "Not here. Every spin uses your browser's crypto.getRandomValues(), and each name has an equal slice and an equal chance. Our fairness study ran 3,000,000 spins across three wheels and found every entry won about as often as chance predicts."},
+]

@@ -101,3 +101,67 @@ FAQ_PAGE = {
   ]),
  ],
 }
+
+# ---- Weak-pages Phase 2 (Nov 28 2026): more answers, all describing live behaviour only
+_ADD = {
+ "random": [
+  ("How does the wheel decide where it stops?",
+   "Before the wheel starts turning, your browser draws a secure random number with `crypto.getRandomValues()`. That number sets the final stopping angle, and the animation simply slows the wheel down until it reaches it. The winner is whichever slice ends up under the pointer. Spin speed, sound and colors only change how the spin looks, never which entry wins."),
+  ("Can I check the fairness myself?",
+   "Yes. The [fairness study](/is-the-wheel-random) publishes the method, the results for 3,000,000 spins on 2, 6 and 10-entry wheels, and the raw data, one digit per spin, so you can run your own tests on it. You can also make a quick check at home: spin an 8-entry wheel 200 times with the results list open and count. Expect about 25 wins each, with normal ups and downs."),
+ ],
+ "save": [
+  ("How many lists can I save?",
+   "Up to 50 named lists under **My saved wheels**, all stored in this browser. Delete one to make room for another. Your current list is also saved automatically as you type, so closing the tab won't lose it. Saved lists stay on this device and browser only; use a share link to move a list to another device."),
+  ("Does clearing my browser data delete my wheels?",
+   "Yes. Your lists live in your browser's local storage, so clearing site data, using a cleaning app or browsing in a private window removes them, and private windows forget them when closed. To keep a copy, create a share link and bookmark it: the entries are inside the link, so it rebuilds the wheel anywhere."),
+  ("Can I keep a record of who won?",
+   "Yes. Every spin is added to the results list beside the wheel, with the time. Press **CSV** to download the list as a spreadsheet with the spin number, winner and time, which is useful for a giveaway record or a class participation log. The results list is cleared when you reload the page, so download it first if you need to keep it."),
+ ],
+ "share": [
+  ("How long does a share link last?",
+   "As long as you keep it. The entries are encoded inside the link itself, so nothing expires on our side and there's no server copy to delete. The link always opens the wheel exactly as it was when you created it. If you change the list later, create a new link."),
+  ("Can I share a wheel without showing the names?",
+   "No. A share link has to carry the entries to rebuild the wheel, so anyone with the link can read them. For a private list, share your screen instead, or use the fullscreen view on a projector so people see the spin without getting the list."),
+ ],
+ "class": [
+  ("How do I make sure every student gets a turn?",
+   "Turn on **Remove winner after each spin**. Each name leaves the wheel once it's picked, so nobody is chosen twice until everyone has had a turn. If you remove someone by mistake, press **Undo** in the message that appears. When the wheel is empty, reload your saved class list to start a new round."),
+  ("Can I show the wheel on a projector or smartboard?",
+   "Yes. Press the fullscreen button or the **F** key to fill the screen with the wheel, and press **Esc** to leave. Use **Space** to spin from your keyboard, or tap the wheel on a touch board. For several lists at once, such as a student wheel and a question wheel, use **+ Add wheel**."),
+ ],
+}
+for _title, _id, _qs in FAQ_PAGE["sections"]:
+    if _id in _ADD:
+        _qs.extend(_ADD.pop(_id))
+assert not _ADD, f"unknown FAQ section ids: {list(_ADD)}"
+_ADD2 = {
+ "use": [
+  ("Can I give some entries a bigger chance?",
+   "Yes. Type an entry more than once and it gets that many slices: \"Pizza\" three times and \"Tacos\" once gives Pizza a 3 in 4 (75%) chance. For prizes, the [Lucky Wheel](/lucky-wheel) has a **Prize odds** box that shows each prize's exact chance and lets you add or remove slices with + and −. Equal entries always have exactly equal chances."),
+  ("How do I pick several winners in a row?",
+   "Turn on **Remove winner after each spin** and spin once per winner. Each winner leaves the wheel, so nobody can win twice, and the results list keeps them in order: first spin, first place. Press **CSV** to download that order. The team and sports generators also have a box under the results that picks several at once in one click."),
+ ],
+ "about": [
+  ("Is Wheelova available in other languages?",
+   "Yes. Besides English, there are Spanish pages, starting with the [ruleta aleatoria](/es), plus a French [roue aléatoire](/fr) and a Vietnamese [vòng quay may mắn](/vi). They use the same wheel, the same random generator and the same privacy rules: your entries stay in your browser in every language."),
+ ],
+}
+for _title, _id, _qs in FAQ_PAGE["sections"]:
+    if _id in _ADD2:
+        _qs.extend(_ADD2.pop(_id))
+assert not _ADD2
+_ADD3 = {
+ "share": [
+  ("Can I edit a wheel someone shared with me?",
+   "Yes. A shared link opens the wheel with a note at the top saying you're viewing a shared wheel, and your own saved list stays untouched. Press **Keep this as my list** to make it yours, then edit the entries freely. Press **Back to my list** to return to your own wheel without keeping the shared one."),
+ ],
+ "devices": [
+  ("Does Wheelova work offline?",
+   "Not fully. You need a connection to load the page, and there's no offline mode. Once a page has loaded, though, every spin happens inside your browser, so a short drop in Wi-Fi during a lesson or a draw won't stop the wheel. Reload the page once you're back online if anything looks out of date."),
+ ],
+}
+for _title, _id, _qs in FAQ_PAGE["sections"]:
+    if _id in _ADD3:
+        _qs.extend(_ADD3.pop(_id))
+assert not _ADD3
