@@ -27,15 +27,19 @@ NAV_FR = [("fr", "Roue aléatoire"), ("", "English"), ("es", "Español")]
 
 FR = [
 {
- "slug": "fr", "updated": "2026-11-08", "en": "", "key": "fr_home", "nav": "Roue aléatoire", "palette": PALETTE,
- "title": "Roue aléatoire – Roue de la chance et du hasard en ligne | Wheelova",
+ "slug": "fr", "updated": "2026-11-28", "en": "", "key": "fr_home", "nav": "Roue aléatoire", "palette": PALETTE,
+ "title": "Roue de la chance – Roue aléatoire gratuite en ligne | Wheelova",
  "description": "Roue aléatoire gratuite : créez votre roue de la chance avec des prénoms ou des choix, faites tourner la roue du hasard et obtenez un résultat équitable. Sans inscription.",
- "h1": "Roue aléatoire", "subhead": "Écrivez vos choix, faites tourner la roue et laissez le hasard décider.",
+ "h1": "Roue de la chance", "subhead": "Une roue de la chance gratuite : écrivez vos choix, faites tourner la roue et laissez le hasard décider.",
  "entries": PRENOMS,
  "variants": [{"label": "10 prénoms", "entries": PRENOMS}, {"label": "Oui / Non", "entries": ["Oui", "Non"]}, {"label": "Nombres 1–10", "entries": [str(i) for i in range(1, 11)]},
    {"label": "On mange quoi ?", "entries": ["Pizza", "Crêpes", "Burger", "Sushi", "Pâtes", "Raclette", "Salade", "Couscous"]}],
  "howTo": ["Écrivez ou collez vos choix, un par ligne.", "Appuyez sur TOURNER (ou sur la barre d'espace).", "Lisez le résultat dans la fenêtre. Activez « Retirer le gagnant » pour éviter les répétitions."],
  "sections": [
+  {"h2": "Roue aléatoire gratuite en ligne", "body":
+   "Cette roue de la chance en ligne fonctionne tout de suite, sans compte ni téléchargement : écrivez vos prénoms ou vos choix, un par ligne, puis appuyez sur **TOURNER**. "
+   "C'est à la fois une roue aléatoire et une roue de la chance : chaque part a la même taille, donc chaque choix a exactement la même probabilité de sortir. "
+   "Elle convient aussi bien à la classe qu'aux tirages au sort, aux soirées ou aux petites décisions du quotidien, sur ordinateur comme sur téléphone."},
   {"h2": "Qu'est-ce qu'une roue aléatoire ?", "body":
    "Une roue aléatoire, aussi appelée roue du hasard ou roue de la chance, est une roue divisée en parts égales, une pour chaque choix que vous écrivez. Quand elle tourne, elle s'arrête au hasard sur l'une d'elles. Comme tout le monde voit la roue tourner, le résultat paraît juste : personne ne peut dire que le choix était arrangé.\n\n" + NOTE_HASARD},
   {"h2": "À quoi sert-elle ?", "body":
@@ -58,6 +62,7 @@ FR = [
    "Ce que vous écrivez est enregistré dans votre navigateur, sur votre appareil, et n'est pas envoyé à nos serveurs. Si vous créez un lien de partage, les choix voyagent à l'intérieur du lien : toute personne qui l'a peut les lire, alors évitez de partager des listes privées."}
  ],
  "faq": [
+  {"q": "Comment faire une roue de la chance ?", "a": "1. Écrivez vos choix dans la liste, un par ligne (ou importez un fichier CSV). 2. Choisissez éventuellement des couleurs dans Réglages. 3. Appuyez sur TOURNER : la roue de la chance s'arrête au hasard sur un choix. Pour la garder, enregistrez-la sous Mes roues enregistrées ou créez un lien de partage."},
   {"q": "La roue aléatoire est-elle vraiment due au hasard ?", "a": "Oui. Elle utilise le générateur cryptographiquement sûr de votre navigateur, et chaque tour est indépendant du précédent."},
   {"q": "Est-ce gratuit ? Faut-il s'inscrire ?", "a": "C'est gratuit et sans compte. Vos choix sont enregistrés dans votre navigateur."},
   {"q": "Comment éviter qu'un même choix sorte deux fois ?", "a": "Activez « Retirer le gagnant après chaque tour », ou appuyez sur « Retirer de la roue » dans la fenêtre du résultat."},
