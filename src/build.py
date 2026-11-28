@@ -282,7 +282,7 @@ EMBED_ANCHOR = {
 EMBED_BY = {"en": "by Wheelova", "es": "de Wheelova", "fr": "par Wheelova", "vi": "của Wheelova"}
 EMBED_KEEP = {"en": "Keep the credit link so others can find the wheel.", "es": "Mantén el enlace de crédito para que otros puedan encontrar la ruleta.",
               "fr": "Gardez le lien de crédit pour que d'autres puissent trouver la roue.", "vi": "Hãy giữ liên kết ghi công để người khác cũng tìm được vòng quay."}
-def lang_of(slug): return "es" if slug == "es" or slug.startswith("es/") else "fr" if slug == "fr" else "vi" if slug == "vi" else "en"
+def lang_of(slug): return "es" if slug == "es" or slug.startswith("es/") else "fr" if slug == "fr" or slug.startswith("fr/") else "vi" if slug == "vi" else "en"
 def embed_meta(slug):
     l = lang_of(slug)
     return '<script>window.WVA=' + json.dumps({"a": EMBED_ANCHOR.get(slug, EMBED_ANCHOR[""]), "p": "/" + slug, "by": EMBED_BY[l]}, ensure_ascii=False) + '</script>\n'
@@ -656,6 +656,10 @@ def hub():
 <div class="prose" style="margin-top:20px;max-width:760px"><p>Every tool here is free, works in your browser without an account, and uses your browser's cryptographically secure random number source (we tested it with <a href="/is-the-wheel-random">1,000,000 spins per wheel</a>). Wheels let you watch the result land; generators give you a list you can copy.</p>
 <ul><li><b>Decisions:</b> yes or no answers, choosing between options, what to eat, and coin flips.</li><li><b>Games &amp; parties:</b> truth or dare, dice, prize and mystery wheels.</li><li><b>Names &amp; groups:</b> pick a name, split a class into teams, or generate new names and letters.</li><li><b>Numbers &amp; chance:</b> random numbers as a list or a wheel, plus a spinner.</li><li><b>Giveaways:</b> draw winners live with the raffle wheel.</li><li><b>Geography:</b> random countries and states, and a flag quiz.</li><li><b>Sports:</b> random NFL, NBA and MLB teams, by conference or division.</li><li><b>Words &amp; creativity:</b> random words, drawing prompts and letters.</li><li><b>Colors:</b> random colours with hex codes.</li></ul></div>
 {cards}
+<h2 style="margin:36px 0 12px">Other languages</h2>
+<div class="prose" style="max-width:760px"><p><b lang="es">Español:</b> {' · '.join(f'<a href="/{x["slug"]}" hreflang="es" lang="es">{e(x["nav"])}</a>' for x in ES)}</p>
+<p><b lang="fr">Français :</b> {' · '.join(f'<a href="/{x["slug"]}" hreflang="fr" lang="fr">{e("Roue de la chance" if x["slug"] == "fr" else x["nav"])}</a>' for x in FR)}</p>
+<p><b lang="vi">Tiếng Việt:</b> <a href="/vi" hreflang="vi" lang="vi">Vòng quay may mắn</a></p></div>
 </div></main>
 {footer()}
 {CHROME_JS}
@@ -690,6 +694,7 @@ def home():
     return head(html.unescape(t), html.unescape(d), "/", ld, "Wheelova – Spin the Wheel. Trust the result.") + main + FEATURED + POP + SHARE + footer() + embed_meta("") + '<script>window.WV=' + json.dumps(HOME_CFG) + '</script>\n' + f'<script src="/rng.js?v={V}" defer></script>\n<script src="/app.js?v={V}" defer></script>\n</body>\n</html>\n'
 
 BY.update({x["slug"]: x for x in ES})
+BY.update({x["slug"]: x for x in FR})
 
 def es_page(p):
     U = ES_UI
@@ -819,7 +824,30 @@ VI_L = {"lang": "vi", "JS": VI_JS, "NAV": NAV_VI, "navLabel": "Chính", "crumbs"
   "src": '<p class="src">Ngẫu nhiên: Wheelova dùng hàm <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" rel="noopener">crypto.getRandomValues()</a> của trình duyệt (MDN Web Docs).',
   "sourcesSep": " Nguồn: ", "ogLocale": "vi_VN", "R": VI_R(VI_JS)}
 
-def fr_page(p): return loc_page(p, FR_L)
+def fr_page(p): return loc_page(p, FR_L) if p["slug"] == "fr" else fr_tool_page(p)
+
+FR_TOOL_R = [('margin-bottom:20px">Related tools<', 'margin-bottom:20px">Autres roues<'),
+  ('<label>From<input id="nmin"', '<label>De<input id="nmin"'), ('<label>To<input id="nmax"', '<label>À<input id="nmax"'), ('style="height:40px">Make wheel<', 'style="height:40px">Créer la roue<')]
+def fr_tool_page(p):
+    """French tool pages (/fr/...): English template, French UI pack, crumbs and footer pointing at the /fr hub."""
+    q = dict(p); q["upgraded"] = True
+    q["howTitle"] = "Comment utiliser la " + p["h1"][0].lower() + p["h1"][1:]
+    path = "/" + p["slug"]
+    h = page(q)
+    h = h.replace("window.WV=" + json.dumps({k: q[k] for k in ("entries", "variants", "mode", "colorMap", "removeWinner", "resultLabel", "popLabel", "key", "prompts") if k in q}, ensure_ascii=False),
+                  "window.WV=" + json.dumps(dict({k: q[k] for k in ("entries", "variants", "removeWinner", "resultLabel", "popLabel", "key", "palette", "mode", "colorMap") if k in q}, t=FR_JS), ensure_ascii=False), 1)
+    nav = "".join('<a href="/%s"%s%s>%s</a>' % (sl, ' aria-current="page"' if "/" + sl == path else "", "" if LANG_OF.get(sl, "fr") == "fr" or sl.startswith("fr/") else ' hreflang="%s" lang="%s"' % (LANG_OF[sl], LANG_OF[sl]), n) for sl, n in NAV_FR)
+    h = re.sub(r'<nav id="mnav" aria-label="Main">[\s\S]*?</nav>', f'<nav id="mnav" aria-label="Principal">{nav}</nav>', h, count=1)
+    crumbs = f'<a href="/fr">Wheelova</a> / <span aria-current="page">{e(p["h1"])}</span>'
+    h = re.sub(r'(<nav class="crumbs" aria-label=")Breadcrumb(">)[\s\S]*?(</nav>)', lambda m: m.group(1) + "Fil d'Ariane" + m.group(2) + crumbs + m.group(3), h, count=1)
+    h = h.replace('"name": "Wheels", "item": "' + SITE + '/wheels"', '"name": "Roue de la chance", "item": "' + SITE + '/fr"')
+    h = re.sub(r'<footer>[\s\S]*?</footer>', '<footer><div class="ft">' + fbrand("/fr", FR_L["tagline"], FR_L["copy"]) + '<div><span class="h">Roues</span><a href="/fr">Roue de la chance</a>' + "".join(f'<a href="/{x["slug"]}">{e(x["nav"])}</a>' for x in FR if x["slug"] != "fr") + '</div><div><span class="h">Wheelova</span><a href="/" hreflang="en" lang="en">English</a><a href="/es" hreflang="es" lang="es">Español</a><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#cookies" data-wvcookies>Cookies</a></div></div></footer>', h, count=1)
+    h = h.replace('\n<p style="margin-top:18px"><a class="more" href="/faq">More questions? Read the full FAQ →</a></p>', '')
+    for a, b in FR_L["R"] + FR_TOOL_R:
+        h = h.replace(a, b)
+    h = re.sub(r'<p class="src">Randomness:.*?(?= Sources:|</p>)', FR_L["src"], h, count=1).replace(" Sources: ", FR_L["sourcesSep"])
+    h = h.replace('<meta property="og:type"', '<meta property="og:locale" content="fr_FR">\n<meta property="og:type"', 1)
+    return locdate(h, "fr")
 def vi_page(p): return loc_page(p, VI_L)
 
 import shutil; shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
@@ -836,6 +864,7 @@ for p in FR:
 for p in VI:
     files[p["slug"] + ".html"] = vi_page(p)
 os.makedirs(os.path.join(OUT, "es"), exist_ok=True)
+os.makedirs(os.path.join(OUT, "fr"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "guides"), exist_ok=True)
 for name, body in files.items():
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(body)
