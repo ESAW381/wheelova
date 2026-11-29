@@ -4,8 +4,8 @@
 "h": "ba76554ffc56"
 },
 "about": {
-"d": "2026-10-21",
-"h": "4ff243d6b28f"
+"d": "2026-11-29",
+"h": "866e33318f0a"
 },
 "coin-flip": {
 "d": "2026-11-29",
@@ -48,8 +48,8 @@
 "h": "9deaf7c17db3"
 },
 "es/ruleta-de-numeros": {
-"d": "2026-11-09",
-"h": "0e2e5ba50a94"
+"d": "2026-11-29",
+"h": "fb566009256d"
 },
 "es/ruleta-de-sorteo": {
 "d": "2026-11-10",
@@ -120,8 +120,8 @@
 "h": "e160d91ec300"
 },
 "guides/number-wheel-vs-random-number-generator": {
-"d": "2026-11-23",
-"h": "067e4559235d"
+"d": "2026-11-29",
+"h": "99f5d0e03aee"
 },
 "guides/random-classroom-groups": {
 "d": "2026-11-16",
@@ -260,8 +260,8 @@
 "h": "a9edf0cad3fa"
 },
 "wheels": {
-"d": "2026-11-28",
-"h": "d7caf3046995"
+"d": "2026-11-29",
+"h": "4c8c7c577a8d"
 },
 "yes-or-no-wheel": {
 "d": "2026-11-27",

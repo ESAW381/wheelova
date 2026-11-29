@@ -104,6 +104,8 @@ def navhtml(path):
     return ''.join('<a href="/%s"%s>%s</a>' % (s, cur if '/'+s==path else '', n) for s, n in NAV)
 
 from pages_es import ES, UI as ES_UI, JS as ES_JS, NAV_ES
+import weak6 as _w6
+_w6.es_apply(ES)
 from pages_fr import FR, JS as FR_JS, NAV_FR
 from pages_vi import VI, JS as VI_JS, NAV_VI, R as VI_R
 ALT = {}
@@ -500,9 +502,10 @@ def page(p):
 
 CHROME_JS = """<script>(function(){var lg=document.querySelector('.logo');lg.addEventListener('click',function(){try{localStorage.removeItem('wv_entries_home2')}catch(e){}});var b=document.getElementById('burger'),n=document.getElementById('mnav');b.onclick=function(){var o=!n.classList.contains('open');n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};var t=document.getElementById('theme'),r=document.documentElement;t.onclick=function(){var v=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',v);try{localStorage.setItem('wv_theme',v)}catch(e){}}})();</script>"""
 
-def simple(slug, title, desc, h1, sub, body, noindex=False):
+def simple(slug, title, desc, h1, sub, body, noindex=False, ld_extra=None):
     path = "/" + slug
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": h1, "url": SITE + path}
+    if ld_extra: ld = {"@context": "https://schema.org", "@graph": [{"@type": "AboutPage" if slug == "about" else "WebPage", "name": h1, "url": SITE + path, "about": {"@id": SITE + "/#org"}}] + ld_extra}
     h = head(title, desc, path, ld)
     if noindex:
         h = h.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
@@ -575,6 +578,7 @@ def study_page():
 """
 
 from guides import TEACHER, GIVEAWAY, RNG_GUIDE, CUSTOM_WHEEL, PROBABILITY, GROUPS, QUIZ_WHEEL, PARTY_GAMES, LIVESTREAM, PRESENTATIONS, SPINNER_VS_DICE, REWARD_WHEEL, BRAIN_BREAKS, NUMBER_TOOLS, ALTERNATIVES, RANDOMIZE_LIST, SECRET_SANTA
+_w6.guide_apply(NUMBER_TOOLS)
 GUIDES = [CUSTOM_WHEEL, RANDOMIZE_LIST, TEACHER, GROUPS, QUIZ_WHEEL, REWARD_WHEEL, BRAIN_BREAKS, PARTY_GAMES, SECRET_SANTA, LIVESTREAM, PRESENTATIONS, GIVEAWAY, PROBABILITY, SPINNER_VS_DICE, NUMBER_TOOLS, ALTERNATIVES, RNG_GUIDE]
 GUIDE_FOR = {"lucky-wheel": GIVEAWAY, "name-picker-wheel": TEACHER, "random-team-generator": TEACHER, "raffle-wheel": GIVEAWAY, "random-number-generator": RNG_GUIDE, "number-wheel": RNG_GUIDE, "dice-roller": RNG_GUIDE}
 def guide_page(G):
@@ -650,7 +654,8 @@ def embed_page():
 """
 
 def hub():
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "All Wheelova wheels", "url": SITE + "/wheels", "hasPart": [{"@type": "WebPage", "name": BY[s]["h1"], "url": f"{SITE}/{s}"} for s in POPULAR]}
+    _top, _bot, _fld = _w6.hub_html(md, e)
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "All Wheelova wheels", "url": SITE + "/wheels", "hasPart": [{"@type": "WebPage", "name": BY[s]["h1"], "url": f"{SITE}/{s}"} for s in POPULAR]}, _fld]}
     cards = "".join(f'<h2 style="margin:36px 0 16px">{e(c)}</h2><div class="grid">' + "".join(card(s, i) for i, s in enumerate(ss)) + '</div>' for c, ss in CLUSTERS)
     return head("All Tools – Random Wheels & Generators | Wheelova", "Every Wheelova tool: yes or no wheel, name picker, random number and team generators, country, state and sports team wheels, and more. All free.", "/wheels", ld) + f"""
 <main><div class="wrap hero">
@@ -659,7 +664,9 @@ def hub():
 <p class="sub1">Pick a ready-made wheel, or <a href="/">build your own on the homepage</a>.</p>
 <div class="prose" style="margin-top:20px;max-width:760px"><p>Every tool here is free, works in your browser without an account, and uses your browser's cryptographically secure random number source (we tested it with <a href="/is-the-wheel-random">1,000,000 spins per wheel</a>). Wheels let you watch the result land; generators give you a list you can copy.</p>
 <ul><li><b>Decisions:</b> yes or no answers, choosing between options, what to eat, and coin flips.</li><li><b>Games &amp; parties:</b> truth or dare, dice, prize and mystery wheels.</li><li><b>Names &amp; groups:</b> pick a name, split a class into teams, or generate new names and letters.</li><li><b>Numbers &amp; chance:</b> random numbers as a list or a wheel, plus a spinner.</li><li><b>Giveaways:</b> draw winners live with the raffle wheel.</li><li><b>Geography:</b> random countries and states, and a flag quiz.</li><li><b>Sports:</b> random NFL, NBA and MLB teams, by conference or division.</li><li><b>Words &amp; creativity:</b> random words, drawing prompts and letters.</li><li><b>Colors:</b> random colours with hex codes.</li></ul></div>
+{_top}
 {cards}
+{_bot}
 <h2 style="margin:36px 0 12px">Other languages</h2>
 <div class="prose" style="max-width:760px"><p><b lang="es">Español:</b> {' · '.join(f'<a href="/{x["slug"]}" hreflang="es" lang="es">{e(x["nav"])}</a>' for x in ES)}</p>
 <p><b lang="fr">Français :</b> {' · '.join(f'<a href="/{x["slug"]}" hreflang="fr" lang="fr">{e("Roue de la chance" if x["slug"] == "fr" else x["nav"])}</a>' for x in FR)}</p>
@@ -856,9 +863,10 @@ def vi_page(p): return loc_page(p, VI_L)
 
 import shutil; shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 from static_pages import STATIC
+_w6.about_apply(STATIC)
 files = {"index.html": home(), "wheels.html": hub(), "faq.html": faq_page(), study.SLUG + ".html": study_page(), "guides.html": guides_hub(), EP.SLUG + ".html": embed_page(), **{G["slug"] + ".html": guide_page(G) for G in GUIDES}}
 for s in STATIC:
-    files[s["slug"] + ".html"] = simple(**s)
+    files[s["slug"] + ".html"] = simple(**s, ld_extra=_w6.ABOUT_LD if s["slug"] == "about" else None)
 for p in PAGES:
     files[p["slug"] + ".html"] = page(p)
 def _flag_table(html_):
