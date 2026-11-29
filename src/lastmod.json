@@ -64,8 +64,8 @@
 "h": "65984d5c6f6e"
 },
 "flag-quiz": {
-"d": "2026-11-10",
-"h": "4f47c9f0c86f"
+"d": "2026-11-29",
+"h": "578eb25ca364"
 },
 "food-wheel": {
 "d": "2026-11-27",
@@ -228,16 +228,16 @@
 "h": "1be8f1658d0c"
 },
 "random-pair-generator": {
-"d": "2026-11-27",
-"h": "d5971c59e0c5"
+"d": "2026-11-29",
+"h": "f85d304c5fad"
 },
 "random-state-generator": {
 "d": "2026-11-26",
 "h": "79db1dfc68db"
 },
 "random-team-generator": {
-"d": "2026-11-10",
-"h": "738e399bcaf2"
+"d": "2026-11-29",
+"h": "a9344fcb208b"
 },
 "random-word-wheel": {
 "d": "2026-11-10",

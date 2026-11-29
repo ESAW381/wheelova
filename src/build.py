@@ -23,6 +23,8 @@ for _p in PAGES:
         _p.update(UPGRADES[_p['slug']]); _p['upgraded'] = True
 from tier1 import apply as _tier1
 _tier1(PAGES)
+from weak4 import apply as _weak4
+_weak4(PAGES)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dist")
@@ -857,6 +859,24 @@ for s in STATIC:
     files[s["slug"] + ".html"] = simple(**s)
 for p in PAGES:
     files[p["slug"] + ".html"] = page(p)
+def _flag_table(html_):
+    """Searchable flags-of-the-world table on /flag-quiz (local SVG flags, lazy-loaded)."""
+    from capitals import CAPITALS
+    cfg = json.loads(re.search(r"<script>window\.WQ=(\{.*?\})</script>", html_, re.S).group(1))
+    reg = {c: r for r, cs in cfg["regions"].items() for c in cs}
+    rows = "".join(f'<tr><td><img src="/flags/{cfg["iso"][c]}.svg" alt="Flag of {e(c)}" width="36" height="27" loading="lazy" decoding="async"></td><td>{e(c)}</td><td>{e(CAPITALS[c])}</td><td>{e(reg[c])}</td></tr>'
+                   for c in sorted(reg, key=lambda c: (reg[c], c)))
+    block = ('<style>#flagtbl img{display:block;border-radius:3px;box-shadow:0 0 0 1px var(--line)}</style><p style="margin:14px 0 10px"><label style="display:block;max-width:420px">Search the list'
+             '<input id="flagq" type="search" autocomplete="off" placeholder="Country, capital or region" style="display:block;width:100%;margin-top:6px;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--hi);padding:0 12px;font:inherit"></label></p>'
+             f'<p class="small" id="flagn" aria-live="polite" style="margin:0 0 8px">Showing all {len(reg)} countries</p>'
+             '<div class="tw"><table id="flagtbl"><thead><tr><th>Flag</th><th>Country</th><th>Capital</th><th>Region</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+             '<script>(function(){var q=document.getElementById("flagq"),rs=document.querySelectorAll("#flagtbl tbody tr"),n=document.getElementById("flagn");'
+             'q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),k=0;rs.forEach(function(r){var m=!v||r.textContent.toLowerCase().indexOf(v)>-1;r.hidden=!m;if(m)k++});'
+             'n.textContent=v?"Showing "+k+" of "+rs.length+" countries":"Showing all "+rs.length+" countries"})})();</script>')
+    m = re.search(r'(<h2[^>]*>Flags of the world — full list</h2>\s*<p>.*?</p>)', html_, re.S)
+    assert m, "flag list section not found"
+    return html_[:m.end()] + block + html_[m.end():]
+files["flag-quiz.html"] = _flag_table(files["flag-quiz.html"])
 for p in ES:
     files[p["slug"] + ".html"] = es_page(p)
 for p in FR:
