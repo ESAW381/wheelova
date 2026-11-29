@@ -25,10 +25,12 @@ from tier1 import apply as _tier1
 _tier1(PAGES)
 from weak4 import apply as _weak4
 _weak4(PAGES)
+from weak5 import apply as _weak5
+_weak5(PAGES)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dist")
-V = "48"
+V = "49"
 SITE = "https://wheelova.com"
 BY = {p["slug"]: p for p in PAGES}
 NAV = [("name-picker-wheel", "Name Picker"), ("yes-or-no-wheel", "Yes or No"), ("random-number-generator", "Number Generator"), ("random-team-generator", "Team Generator"), ("wheels", "All tools")]
@@ -375,8 +377,8 @@ def gentool(p):
     elif t == "dice":
         ctr = """<div class="nrow"><label>Dice<select id="dcount" style="width:110px">""" + "".join(f'<option{" selected" if n==2 else ""}>{n}</option>' for n in range(1,7)) + """</select></label><label>Sides<select id="dsides" style="width:110px">""" + "".join(f'<option value="{s}"{" selected" if s==6 else ""}>d{s}</option>' for s in (4,6,8,10,12,20)) + """</select></label></div>"""
     else:
-        ctr = """<div class="nrow"><label>Names<select id="ngender" style="width:130px"><option value="any">Any</option><option value="female">Female</option><option value="male">Male</option></select></label><label>How many<input id="ncount" type="number" inputmode="numeric" value="10" min="1" max="100"></label></div>
-<label class="ck"><input id="nfull" type="checkbox" checked> Add last name</label>"""
+        ctr = """<div class="nrow"><label>Type<select id="ntype" style="width:160px"><option value="full">Full names</option><option value="first">First names</option><option value="girl">Girl names</option><option value="boy">Boy names</option><option value="last">Last names</option><option value="baby">Baby names</option></select></label><label>How many<input id="ncount" type="number" inputmode="numeric" value="10" min="1" max="100"></label></div>
+<label class="ck" id="nfullwrap"><input id="nfull" type="checkbox"> Add last name</label>"""
     return f"""<div class="tool gtool" id="tool" data-clarity-mask="true">
 <div class="card gctl">{ctr}
 <button class="gbtn" id="ggo" type="button">{ {"coin": "Flip", "dice": "Roll", "list": "Randomize"}.get(t, "Generate") }</button>

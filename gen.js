@@ -87,12 +87,16 @@ if(cfg.type==='list'){
  $('ggo').onclick=runl;
 }
 if(cfg.type==='name'){
- var D=cfg.data;
- function run(){err.textContent='';var g=$('ngender').value,c=parseInt($('ncount').value,10),full=$('nfull').checked;if(isNaN(c)||c<1)c=1;if(c>100)return fail('Up to 100 names at a time.');
-  var pool=g==='female'?D.female:g==='male'?D.male:D.female.concat(D.male),r=[],seen={},tries=0;
-  while(r.length<c&&tries<5000){tries++;var nm=pool[ri(pool.length)]+(full?' '+D.last[ri(D.last.length)]:'');if(!seen[nm]){seen[nm]=1;r.push(nm)}}
+ var D=cfg.data,ty=$('ntype'),fw=$('nfullwrap'),fu=$('nfull');
+ var TYPES=['full','first','girl','boy','last','baby'];
+ function sync(){var t=ty.value;fw.hidden=(t==='full'||t==='last')}
+ function pool(t){return t==='girl'?D.female:t==='boy'?D.male:t==='last'?D.last:t==='baby'?D.babyf.concat(D.babym):D.female.concat(D.male)}
+ function run(){err.textContent='';var t=ty.value,c=parseInt($('ncount').value,10);if(isNaN(c)||c<1)c=1;if(c>100)return fail('Up to 100 names at a time.');
+  var p=pool(t),full=t==='full'||(t!=='last'&&fu.checked),r=[],seen={},tries=0;
+  while(r.length<c&&tries<5000){tries++;var nm=p[ri(p.length)]+(full?' '+D.last[ri(D.last.length)]:'');if(!seen[nm]){seen[nm]=1;r.push(nm)}}
   show(r,c===1)}
- $('ggo').onclick=run;
+ var qt=new URLSearchParams(location.search).get('type');if(TYPES.indexOf(qt)>-1)ty.value=qt;
+ ty.onchange=sync;sync();$('ggo').onclick=run;
 }
 
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&$('ggo')){e.preventDefault();$('ggo').click()}});

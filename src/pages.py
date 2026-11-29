@@ -224,6 +224,7 @@ PAGES = [
 ]
 
 # ---------------- Batch 2 ----------------
+from names_data import NAMES2
 from data import COUNTRIES, STATES, NFL, NBA, NBA_CONF, MLB, NAMES, flat
 
 def _variants(groups, all_label):
@@ -281,7 +282,7 @@ PAGES += [
  "title":"Random Name Generator – Generate First & Full Names | Wheelova",
  "description":"Generate random first names or full names in one click. Choose female, male or any, and up to 100 names at once. Great for characters, games and test data.",
  "h1":"Random Name Generator","subhead":"Generate random first names or full names in one click.",
- "data":NAMES,
+ "data":NAMES2,
  "howTo":["Choose female, male or any names.","Choose how many names and whether to add a last name.","Press Generate and copy the list."],
  "sections":[
   {"h2":"Name generator vs. name picker","body":"This page **creates** names from a built-in list. If you already have a list of real people and want to choose one of them, use the [Name Picker Wheel](/name-picker-wheel) instead."},
