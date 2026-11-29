@@ -851,7 +851,7 @@ _P3 = {
   "subhead": "Get a random number in one click, or a whole list, in any range, with or without repeats.",
  },
  "random-name-generator": {
-  "title": "Random Name Generator – Random Full Names & First Names | Wheelova",
+  "title": "Random Name Generator – Random Full & First Names | Wheelova",
   "description": "Get random full names or first names in one click: female, male or any, up to 100 at once. Free random name generator for characters, games and test data.",
  },
  "lucky-wheel": {
