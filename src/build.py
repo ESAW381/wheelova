@@ -681,12 +681,6 @@ def hub():
 HOME_CFG = {"key": "home2", "entries": ["Emma", "Liam", "Olivia", "Noah", "Ava", "James", "Sophia", "Oliver", "Mia", "Lucas"],
             "palette": ["#6E56F0", "#E11D48", "#F59E0B", "#16A34A", "#2563EB", "#DB2777", "#0D9488", "#EA580C"]}
 
-FEATURED = """<section class="featured"><div class="wrap"><span class="fh">Featured on</span>
-<a href="https://launchstag.com/p/wheelova" target="_blank" rel="noopener"><img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" loading="lazy" decoding="async"></a>
-<a href="https://tools.cafe" target="_blank" rel="noopener"><img src="https://tools.cafe/b/light.svg" alt="Featured on tools.cafe" width="256" height="80" loading="lazy" decoding="async"></a>
-<a href="https://launchbuff.com/products/wheelova-n778wi" target="_blank" rel="noopener noreferrer" title="Featured on LaunchBuff"><img src="https://launchbuff.com/badge-featured-dark.svg" alt="Featured on LaunchBuff" width="256" height="80" loading="lazy" decoding="async"></a>
-</div></section>
-"""
 def home():
     src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     main = re.search(r"<main>[\s\S]*?</main>", src).group(0)
@@ -702,7 +696,7 @@ def home():
     main = main.replace(_toast, _toast + '\n' + multi_section("en"), 1)
     t = re.search(r"<title>(.*?)</title>", src).group(1)
     d = re.search(r'<meta name="description" content="(.*?)">', src).group(1)
-    return head(html.unescape(t), html.unescape(d), "/", ld, "Wheelova – Spin the Wheel. Trust the result.") + main + FEATURED + POP + SHARE + footer() + embed_meta("") + '<script>window.WV=' + json.dumps(HOME_CFG) + '</script>\n' + f'<script src="/rng.js?v={V}" defer></script>\n<script src="/app.js?v={V}" defer></script>\n</body>\n</html>\n'
+    return head(html.unescape(t), html.unescape(d), "/", ld, "Wheelova – Spin the Wheel. Trust the result.") + main + POP + SHARE + footer() + embed_meta("") + '<script>window.WV=' + json.dumps(HOME_CFG) + '</script>\n' + f'<script src="/rng.js?v={V}" defer></script>\n<script src="/app.js?v={V}" defer></script>\n</body>\n</html>\n'
 
 BY.update({x["slug"]: x for x in ES})
 BY.update({x["slug"]: x for x in FR})
